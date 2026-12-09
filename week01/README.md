@@ -12,8 +12,11 @@
 ## 我的说明
 
 （在这里写你做了什么、怎么运行、遇到了什么问题）
+
 WSL2 + Ubuntu 环境搭建及 Shell 脚本实践记录
-本次主要完成了 Windows 下 Linux 开发学习环境的搭建，并学习了基础 Shell 脚本的编写方法。
+
+一、本次主要完成了 Windows 下 Linux 开发学习环境的搭建，并学习了基础 Shell 脚本的编写方法。
+
 1. 搭建 WSL2 + Ubuntu 环境
 - 在 Windows 系统中安装 WSL（Windows Subsystem for Linux）。
 <img width="503" height="72" alt="image" src="https://github.com/user-attachments/assets/8a924aa9-3129-445d-afb5-6232a75b01d0" />
@@ -60,6 +63,7 @@ COUNT=$(find "$DIR" -maxdepth 1 -type f -name "*.txt" | wc -l)
 echo "文件夹：$DIR"
 echo "txt 文件数量：$COUNT"
 ```
+
 二、具体操作及运行方法
 
 1. 创建实验目录
@@ -81,6 +85,7 @@ echo "txt 文件数量：$COUNT"
 <img width="775" height="75" alt="image" src="https://github.com/user-attachments/assets/951af81b-873c-4607-a357-71b22809b3cf" />
 
 三、遇到的问题及解决方法
+
 Ubuntu 下载超时
 执行安装命令时出现：
 ```text
@@ -89,8 +94,8 @@ microsoft/WSL/master/distributions/DistributionInfo.json
 提取分发列表。
 错误代码：Wsl/InstallDistro/WININET_E_TIMEOUT
 ```
-**原因：**
+原因：
 Windows 访问 GitHub 获取 Ubuntu 发行版列表时发生网络连接超时。
-**解决方法：**
+解决方法：
 改用 Microsoft Store 安装 Ubuntu，绕开原来的发行版列表下载流程。
 最终通过应用商店成功安装并启动 Ubuntu。
