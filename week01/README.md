@@ -69,6 +69,7 @@ echo "txt 文件数量：$COUNT"
 1. 创建实验目录
 
 在 Ubuntu 终端中执行：
+
 <img width="615" height="72" alt="image" src="https://github.com/user-attachments/assets/6c51ff06-55d1-4fac-a3fe-57f6665f5d57" />
 
 2. 创建测试文件
