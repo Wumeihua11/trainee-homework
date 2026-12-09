@@ -70,6 +70,7 @@ echo "txt 文件数量：$COUNT"
 
 在 Ubuntu 终端中执行：
 <img width="615" height="72" alt="image" src="https://github.com/user-attachments/assets/6c51ff06-55d1-4fac-a3fe-57f6665f5d57" />
+
 2. 创建测试文件
 <img width="911" height="23" alt="image" src="https://github.com/user-attachments/assets/2881b1a9-0c75-424b-ae17-5b61e04b4324" />
 
@@ -77,6 +78,7 @@ echo "txt 文件数量：$COUNT"
 
 3. 创建 Shell 脚本
 <img width="697" height="27" alt="image" src="https://github.com/user-attachments/assets/b9356bb0-1e4a-4b63-a4fc-e32cbe47c615" />
+
 进入 Vim 编辑器后：输入 Shell 脚本代码。
 4. 添加执行权限
 <img width="772" height="25" alt="image" src="https://github.com/user-attachments/assets/f73df88a-5b40-4900-8a4d-08bdd55ad54c" />
