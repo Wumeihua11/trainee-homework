@@ -99,6 +99,7 @@ microsoft/WSL/master/distributions/DistributionInfo.json
 ```
 原因：
 Windows 访问 GitHub 获取 Ubuntu 发行版列表时发生网络连接超时。
+
 解决方法：
 改用 Microsoft Store 安装 Ubuntu，绕开原来的发行版列表下载流程。
 最终通过应用商店成功安装并启动 Ubuntu。
