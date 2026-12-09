@@ -18,7 +18,7 @@ WSL2 + Ubuntu 环境搭建及 Shell 脚本实践记录
 一、本次主要完成了 Windows 下 Linux 开发学习环境的搭建，并学习了基础 Shell 脚本的编写方法。
 
 1. 搭建 WSL2 + Ubuntu 环境
-- 在 Windows 系统中安装 WSL（Windows Subsystem for Linux）。
+在 Windows 系统中安装 WSL（Windows Subsystem for Linux）。
 <img width="503" height="72" alt="image" src="https://github.com/user-attachments/assets/8a924aa9-3129-445d-afb5-6232a75b01d0" />
 
 2. 检查 Linux 环境
