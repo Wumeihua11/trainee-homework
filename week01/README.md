@@ -17,6 +17,7 @@ WSL2 + Ubuntu 环境搭建及 Shell 脚本实践记录
 1. 搭建 WSL2 + Ubuntu 环境
 - 在 Windows 系统中安装 WSL（Windows Subsystem for Linux）。
 <img width="503" height="72" alt="image" src="https://github.com/user-attachments/assets/8a924aa9-3129-445d-afb5-6232a75b01d0" />
+
 2. 检查 Linux 环境
 通过执行以下命令检查环境：
 <img width="607" height="142" alt="image" src="https://github.com/user-attachments/assets/e900592d-2011-42f3-90ed-ca681db17084" />
@@ -27,11 +28,8 @@ WSL2 + Ubuntu 环境搭建及 Shell 脚本实践记录
 查看 Linux 内核信息，确认当前运行在 WSL2 环境中。
 <img width="1469" height="1213" alt="e2d112bb-60a7-44c1-9991-1cca5ac12891" src="https://github.com/user-attachments/assets/b09a3384-f53c-4b21-8f7a-211a25170d42" />
 
-
 3. 设计 Shell 脚本实践
-
 学习并编写了一个用于统计指定文件夹中 `.txt` 文件数量的 Shell 脚本，文件名为：
-
 `count_txt.sh`
 
 脚本主要实现以下功能：
