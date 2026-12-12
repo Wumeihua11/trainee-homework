@@ -16,7 +16,7 @@ for person in contacts:
     else:
         department_count[department] = 1
 
-# 4. 打印统计结果
+# 4. 打印最终统计结果
 print("各部门人数统计：")
 for department, count in department_count.items():
     print(f"{department}：{count} 人")

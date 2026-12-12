@@ -9,7 +9,7 @@ if [ ! -d "$DIR" ]; then
     exit 1
 fi
 
-# 统计文件夹中 .txt 文件的数量（不递归子目录）
+# 统计文件夹中 .txt 文件的数量
 COUNT=$(find "$DIR" -maxdepth 1 -type f -name "*.txt" | wc -l)
 
 # 输出统计结果
