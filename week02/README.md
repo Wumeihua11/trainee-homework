@@ -33,6 +33,7 @@
 
 在Ubuntu终端执行以下命令
 
-<img width="992" height="115" alt="image" src="https://github.com/user-attachments/assets/1d4cac65-1f76-42eb-894d-bc751d7a1275" />
+<img width="991" height="115" alt="image" src="https://github.com/user-attachments/assets/8bd64a67-cfc3-438a-a957-4354143cf096" />
+
 
 达到预期结果。
