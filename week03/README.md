@@ -32,7 +32,7 @@
 （在这里写你做了什么、怎么运行、遇到了什么问题）
 做了什么
 
-通过"curl -v https://httpbin.org/get"请求网站输出
+通过  "curl -v https://httpbin.org/get"  请求网站输出
 
 游览器查看同一网站的网络面板里的请求头和状态码
 
