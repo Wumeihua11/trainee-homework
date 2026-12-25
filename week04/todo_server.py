@@ -65,6 +65,43 @@ class TodoHandler(BaseHTTPRequestHandler):
             return
         self.send_json(200, todos)
 
+    def do_POST(self):
+            parsed = urlparse(self.path)
+
+            if parsed.path != "/todos":
+                self.send_json(404, {"error": "没有这个接口"})
+                return
+
+            length = int(self.headers.get("content-length", 0))
+            raw = self.rfile.read(length)
+
+            try:
+                data = json.loads(raw)
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                self.send_json(400, {"error": "请求不是合法的JSON"})
+                return
+
+            if (
+                not isinstance(data, dict)
+                or not isinstance(data.get("title"), str)
+                or not data["title"].strip()
+            ):
+                self.send_json(400, {"error": "需要 {\"title\": \"待办内容\"} 这样的 JSON"})
+                return
+
+            conn = connect_db()
+
+            with conn:
+                cur = conn.execute(
+                    "INSERT INTO todos (title) VALUES (?)", (data["title"].strip(),)
+                )
+                row = conn.execute(
+                    "SELECT * FROM todos WHERE id = ?", (cur.lastrowid,)
+                ).fetchone()
+
+            conn.close()
+
+            self.send_json(201, row_to_dict(row))
 
 def main():
     init_db()
