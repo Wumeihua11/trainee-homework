@@ -47,13 +47,24 @@ class TodoHandler(BaseHTTPRequestHandler):
             self.send_json(404, {"error": "没有这个接口"})
             return
 
+        params = parse_qs(parsed.query)
+        keyword = params.get("q", [None])[0]
+
         conn = connect_db()
 
-        rows = conn.execute("SELECT * FROM todos ORDER BY id").fetchall()
+        if keyword is None:
+            rows = conn.execute("SELECT * FROM todos ORDER BY id").fetchall()
+        else:
+            rows = conn.execute("SELECT * FROM todos WHERE title LIKE ? order by id",(f"%{keyword}%",),).fetchall()
         conn.close()
 
         todos = [row_to_dict(row) for row in rows]
+
+        if keyword is not None and not todos:
+            self.send_json(404, {"error": "没有匹配的待办"})
+            return
         self.send_json(200, todos)
+
 
 def main():
     init_db()
