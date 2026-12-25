@@ -23,14 +23,29 @@
 
 先在终端运行 `.venv/bin/python todo_server.py` 启动服务，再另开一个终端
 
+![img.png](images/img.png)
+
 再另一个终端运行 curl --noproxy '*' -s http://127.0.0.1:8000/todos 查看代办
+
+![img_1.png](images/img_1.png)
 
 新增一条待办，成功返回 201
 
+![img_2.png](images/img_2.png)
+
 按关键词查询，有匹配返回 200，没有匹配返回 404
+
+![img_4.png](images/img_4.png)
 
 第一个终端成功匹配返回200
 
+![img_5.png](images/img_5.png)
+
 验证请求体不是合法 JSON，返回 400
 
+![img_6.png](images/img_6.png)
+
 路径不存在，返回 404
+
+![img_7.png](images/img_7.png)
+
