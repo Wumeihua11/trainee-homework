@@ -19,13 +19,13 @@
 
 用 Python 标准库 `http.server` + `sqlite3` 实现的待办清单服务，支持 `GET /todos`、`POST /todos`、`GET /todos?q=关键词`，数据保存在 `todos.db` 里。代码在todo_server.py文件
 
-### curl 调用示例
-
-先在终端运行 `.venv/bin/python todo_server.py` 启动服务，再另开一个终端
+在终端运行 `.venv/bin/python todo_server.py` 启动服务
 
 ![img.png](images/img.png)
 
-再另一个终端运行 curl --noproxy '*' -s http://127.0.0.1:8000/todos 查看代办
+### curl 调用示例
+
+打开另一个终端运行 curl --noproxy '*' -s http://127.0.0.1:8000/todos 查看代办
 
 ![img_1.png](images/img_1.png)
 
