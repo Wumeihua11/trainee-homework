@@ -4,6 +4,7 @@ import json
 import sqlite3
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
+from html import escape
 
 DB_FILE = "todos.db"
 
@@ -48,10 +49,56 @@ class TodoHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    # 返回 HTML 页面
+    def send_html(self, status_code, page):
+        body = page.encode("utf-8")
+        self.send_response(status_code)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("content-length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    # 把数据库里的待办拼成一张 HTML 表格
+    def render_table(self):
+        conn = connect_db()
+        rows = conn.execute("SELECT * FROM todos ORDER BY id").fetchall()
+        conn.close()
+        todos = [row_to_dict(row) for row in rows]
+        rows_html = ""
+        for t in todos:
+            done = "是" if t["done"] else "否"
+            rows_html += (
+                f"<tr><td>{t['id']}</td>"
+                f"<td>{escape(t['title'])}</td>"
+                f"<td>{done}</td></tr>"
+            )
+        return f"""<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>待办清单</title>
+<style>
+  table {{ border-collapse: collapse; }}
+  th, td {{ border: 1px solid #999; padding: 6px 12px; }}
+</style>
+</head>
+<body>
+<h1>待办清单</h1>
+<table>
+<tr><th>ID</th><th>标题</th><th>完成</th></tr>
+{rows_html}
+</table>
+</body>
+</html>"""
+
     #查询待办事项
     def do_GET(self):
         #解析URL
         parsed = urlparse(self.path)
+        # 浏览器打开首页时，返回 HTML 表格页面
+        if parsed.path == "/":
+            self.send_html(200, self.render_table())
+            return
         #检查接口路径
         if parsed.path != "/todos":
             self.send_json(404, {"error": "没有这个接口"})
