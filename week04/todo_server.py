@@ -2,7 +2,7 @@
 
 import json
 import sqlite3
-from http.server import BaseHTTPRequestHandler, HTTPServer
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 DB_FILE = "todos.db"
@@ -333,7 +333,7 @@ class TodoHandler(BaseHTTPRequestHandler):
 #启动HTTP服务
 def main():
     init_db()
-    server = HTTPServer(("127.0.0.1", 8000), TodoHandler)
+    server = ThreadingHTTPServer(("127.0.0.1", 8000), TodoHandler)
     print("服务已启动：http://127.0.0.1:8000")
     print("按 Ctrl+C 停止")
     try:
