@@ -21,6 +21,10 @@
 
 在终端运行 `.venv/bin/python todo_server.py` 启动服务
 
+### 网页版
+
+启动服务后，用浏览器打开 http://127.0.0.1:8000 就能直接在页面上操作：输入内容点「添加」新增待办，输入关键词点「查询」筛选，勾选复选框切换完成状态，点「删除」删掉某条待办。页面调用的还是同一套 /todos 接口。
+
 <img width="938" height="141" alt="6127cf4d4c0d03e68da1a5a7a9dbd8ae" src="https://github.com/user-attachments/assets/4a594f9d-7237-4936-bda7-71eedfbcfe0b" />
 
 ### curl 调用示例
